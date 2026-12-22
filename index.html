@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Global Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">&#582;</div>
+        <span class="brand__name">Global Converter</span>
+      </div>
+      <span class="topbar__tag">Continental &amp; International Exchange</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 class="hero__title">Global Converter</h1>
+      <p class="hero__lead">Eudoria Global Converter</p>
+    </section>
+
+    <section class="converter" aria-label="Currency converter">
+      <!-- From -->
+      <div class="panel">
+        <div class="picker" id="from-picker">
+          <label class="picker__label" for="from-input">From</label>
+          <div class="picker__field">
+            <div class="currency__badge picker__badge" aria-hidden="true"></div>
+            <input class="picker__input" id="from-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="from-list" autocomplete="off" spellcheck="false">
+            <button class="picker__toggle" type="button" tabindex="-1" aria-label="Show all currencies">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <ul class="picker__list" id="from-list" role="listbox" aria-label="Currencies" hidden></ul>
+        </div>
+        <label class="amount" for="amount">
+          <span class="visually-hidden">Amount</span>
+          <input class="amount__input" id="amount" type="text" inputmode="decimal" autocomplete="off" value="0">
+          <span class="amount__symbol" id="from-symbol" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="converter__swap">
+        <button class="swap-btn" id="swap" type="button" aria-label="Swap From and To currencies">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 6H15M15 6L11.5 2.5M15 6L11.5 9.5M15 12H3M3 12L6.5 8.5M3 12L6.5 15.5" stroke="#052E1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <!-- To -->
+      <div class="panel">
+        <div class="picker" id="to-picker">
+          <label class="picker__label" for="to-input">To</label>
+          <div class="picker__field">
+            <div class="currency__badge picker__badge" aria-hidden="true"></div>
+            <input class="picker__input" id="to-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="to-list" autocomplete="off" spellcheck="false">
+            <button class="picker__toggle" type="button" tabindex="-1" aria-label="Show all currencies">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <ul class="picker__list" id="to-list" role="listbox" aria-label="Currencies" hidden></ul>
+        </div>
+        <div class="amount amount--result" aria-live="polite">
+          <output class="amount__input" id="result" for="amount from-input to-input"></output>
+          <span class="amount__symbol" id="to-symbol" aria-hidden="true"></span>
+          <button class="copy-btn" id="copy" type="button" aria-label="Copy converted amount">
+            <svg class="copy-btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 3.5V3.5C10.5 2.67 9.83 2 9 2H4C3.17 2 2.5 2.67 2.5 3.5V9C2.5 9.83 3.17 10.5 4 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg class="copy-btn__check" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="copy-btn__label" aria-live="polite">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="converter__rate" id="rate-line"></p>
+      <p class="converter__status" id="rate-status" aria-live="polite">Updating rates&hellip;</p>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-title">
+      <div class="results-head">
+        <h2 class="results-head__title" id="results-title"></h2>
+        <label class="filter">
+          <span class="visually-hidden">Filter currencies</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input class="filter__input" id="filter" type="search" placeholder="Filter by country or currency" autocomplete="off">
+        </label>
+      </div>
+      <div class="tabs" id="tabs" role="group" aria-label="Show currencies by region"></div>
+      <div class="results-box">
+        <p class="results-note" id="results-note" hidden></p>
+        <ul class="results" id="results"></ul>
+        <p class="results-empty" id="results-empty" hidden>No currencies match that search.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__brand">&copy; 3026 WakanTech</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
